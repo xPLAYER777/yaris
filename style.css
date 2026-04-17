@@ -1,0 +1,47 @@
+/* Reset básico */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1200px; /* Profundidad de campo */
+    font-family: 'Arial', sans-serif;
+}
+
+/* Contenedor principal que gira */
+.heart-container {
+    position: relative;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    animation: rotateHeart 20s linear infinite;
+}
+
+/* Estilo de cada frase "I Love You" */
+.text {
+    position: absolute;
+    color: #ff0b3d;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-shadow: 0 0 10px rgba(255, 11, 61, 0.9);
+    transform-style: preserve-3d;
+    user-select: none;
+}
+
+/* Animación de rotación 360 grados */
+@keyframes rotateHeart {
+    0% { transform: rotateY(0deg) rotateX(10deg); }
+    100% { transform: rotateY(360deg) rotateX(10deg); }
+}
+
+/* Ajustes para que en el celular no se vea gigante */
+@media (max-width: 600px) {
+    .text {
+        font-size: 8px;
+    }
+}
